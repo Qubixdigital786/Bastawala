@@ -580,18 +580,32 @@
     <div class="download-block">
       <h3>Download Options</h3>
       
-      <div class="download-category">Complete PDF Packages</div>
+      <div class="download-category">PDF Packages</div>
       <div class="btn-stack">
         <button class="btn btn-teal" style="font-size:13px; padding:12px;" onclick="downloadThreeCardsPDF()">
           ★ Download Complete 3-Page PDF
         </button>
-        <button class="btn btn-gold" style="font-size:13px; padding:12px;" onclick="downloadTwoCardsPDF()">
-          Download Cover + Main Invite PDF
+        <div class="actions-grid">
+          <button class="btn btn-gold" onclick="downloadTwoCardsPDF()">
+            Cover + Main PDF
+          </button>
+          <button class="btn btn-gold" onclick="downloadCoverFunctionsPDF()">
+            Cover + Functions PDF
+          </button>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="downloadCurrentCardPDF()">
+          Download Current Card (PDF)
         </button>
       </div>
 
-      <div class="download-category">All Images (PNG)</div>
+      <div class="download-category">Images (PNG)</div>
       <div class="actions-grid">
+        <button class="btn btn-teal" onclick="downloadCurrentCardPNG()">
+          Current Card PNG
+        </button>
+        <button class="btn btn-gold" onclick="downloadCoverFunctionsPNG()">
+          Cover + Functions PNGs
+        </button>
         <button class="btn btn-outline" onclick="downloadAllZip()">
           Download ZIP (All 3)
         </button>
@@ -764,10 +778,10 @@ function renderCardToContext(targetCtx, cardIndex) {
     const fontColor = "#FFFDF9"; // Crisp warm white matching the "To ," and cover lines
 
     if (to1) {
-      drawFittedText(targetCtx, to1, posX, 2612, 1780, 82, selectedFont, textAlignment, fontColor, "alphabetic");
+      drawFittedText(targetCtx, to1, posX, 2608, 1780, 104, selectedFont, textAlignment, fontColor, "alphabetic");
     }
     if (to2) {
-      drawFittedText(targetCtx, to2, posX, 2839, 1780, 78, selectedFont, textAlignment, fontColor, "alphabetic");
+      drawFittedText(targetCtx, to2, posX, 2835, 1780, 96, selectedFont, textAlignment, fontColor, "alphabetic");
     }
   } 
   else if (cardIndex === 1) {
@@ -780,10 +794,10 @@ function renderCardToContext(targetCtx, cardIndex) {
     const numColor = "#732825"; // Deep maroon matching Invitees text
 
     if (gents) {
-      drawFittedText(targetCtx, gents, 1595, 3433, 116, 54, numFont, "center", numColor, "middle", false, "400");
+      drawFittedText(targetCtx, gents, 1595, 3433, 124, 66, numFont, "center", numColor, "middle", false, "700");
     }
     if (ladies) {
-      drawFittedText(targetCtx, ladies, 2103, 3433, 116, 54, numFont, "center", numColor, "middle", false, "400");
+      drawFittedText(targetCtx, ladies, 2103, 3433, 124, 66, numFont, "center", numColor, "middle", false, "700");
     }
   }
   else if (cardIndex === 2) {
@@ -801,20 +815,20 @@ function renderCardToContext(targetCtx, cardIndex) {
     const vnLadies = (document.getElementById('p3_vn_ladies').value || '').trim();
 
     // 1. Mehendi & Reception: Gents (1631, 907), Ladies (1628, 1039)
-    if (mmGents) drawFittedText(targetCtx, mmGents, 1631, 907, 114, 52, numFont, "center", numColor, "middle", false, "400");
-    if (mmLadies) drawFittedText(targetCtx, mmLadies, 1628, 1039, 114, 52, numFont, "center", numColor, "middle", false, "400");
+    if (mmGents) drawFittedText(targetCtx, mmGents, 1631, 907, 122, 64, numFont, "center", numColor, "middle", false, "700");
+    if (mmLadies) drawFittedText(targetCtx, mmLadies, 1628, 1039, 122, 64, numFont, "center", numColor, "middle", false, "700");
 
     // 2. Breakfast & Katho: Gents (1629, 1949), Ladies (1626, 2078)
-    if (ajGents) drawFittedText(targetCtx, ajGents, 1629, 1949, 114, 52, numFont, "center", numColor, "middle", false, "400");
-    if (ajLadies) drawFittedText(targetCtx, ajLadies, 1626, 2078, 114, 52, numFont, "center", numColor, "middle", false, "400");
+    if (ajGents) drawFittedText(targetCtx, ajGents, 1629, 1949, 122, 64, numFont, "center", numColor, "middle", false, "700");
+    if (ajLadies) drawFittedText(targetCtx, ajLadies, 1626, 2078, 122, 64, numFont, "center", numColor, "middle", false, "700");
 
     // 3. Darees / Dubala: Gents (1631, 3011), Ladies (1631, 3142)
-    if (duGents) drawFittedText(targetCtx, duGents, 1631, 3011, 114, 52, numFont, "center", numColor, "middle", false, "400");
-    if (duLadies) drawFittedText(targetCtx, duLadies, 1631, 3142, 114, 52, numFont, "center", numColor, "middle", false, "400");
+    if (duGents) drawFittedText(targetCtx, duGents, 1631, 3011, 122, 64, numFont, "center", numColor, "middle", false, "700");
+    if (duLadies) drawFittedText(targetCtx, duLadies, 1631, 3142, 122, 64, numFont, "center", numColor, "middle", false, "700");
 
     // 4. Vevan Navsi: Gents (1355, 3921), Ladies (1179, 4050)
-    if (vnGents) drawFittedText(targetCtx, vnGents, 1355, 3921, 114, 52, numFont, "center", numColor, "middle", false, "400");
-    if (vnLadies) drawFittedText(targetCtx, vnLadies, 1179, 4050, 114, 52, numFont, "center", numColor, "middle", false, "400");
+    if (vnGents) drawFittedText(targetCtx, vnGents, 1355, 3921, 122, 64, numFont, "center", numColor, "middle", false, "700");
+    if (vnLadies) drawFittedText(targetCtx, vnLadies, 1179, 4050, 122, 64, numFont, "center", numColor, "middle", false, "700");
   }
 }
 
@@ -866,40 +880,37 @@ function downloadCurrentCardPDF() {
   showToast(`Downloaded: ${fileName}`);
 }
 
-// Download 2-Page PDF (Cover + Main Invite)
-function downloadTwoCardsPDF() {
+// Shared PDF helper for any subset of cards
+function downloadCardsPDF(cardIndices, labelSuffix, toastMsg) {
   if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [595.28, 892.9] });
 
-  for (let i = 0; i < 2; i++) {
-    if (i > 0) pdf.addPage([595.28, 892.9], 'portrait');
-    const c = getRenderedCardCanvas(i);
+  cardIndices.forEach((cardIdx, pageIdx) => {
+    if (pageIdx > 0) pdf.addPage([595.28, 892.9], 'portrait');
+    const c = getRenderedCardCanvas(cardIdx);
     pdf.addImage(c.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 595.28, 892.9, undefined, 'FAST');
-  }
+  });
 
   const guest = getGuestName();
-  const fileName = `${guest} - Burhanuddin & Durriyah Wedding Invitation (Cover + Main).pdf`;
+  const fileName = `${guest} - Burhanuddin & Durriyah Wedding Invitation (${labelSuffix}).pdf`;
   pdf.save(fileName);
-  showToast(`Downloaded Cover + Main Invite PDF!`);
+  showToast(toastMsg);
+}
+
+// Download 2-Page PDF (Cover + Main Invite)
+function downloadTwoCardsPDF() {
+  downloadCardsPDF([0, 1], "Cover + Main", "Downloaded Cover + Main Invite PDF!");
+}
+
+// Download 2-Page PDF (Cover + Functions)
+function downloadCoverFunctionsPDF() {
+  downloadCardsPDF([0, 2], "Cover + Functions", "Downloaded Cover + Functions PDF!");
 }
 
 // Download 3-Page PDF
 function downloadThreeCardsPDF() {
-  if (!window.jspdf) { alert("jsPDF library loading... please try again."); return; }
-  const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [595.28, 892.9] });
-
-  for (let i = 0; i < 3; i++) {
-    if (i > 0) pdf.addPage([595.28, 892.9], 'portrait');
-    const c = getRenderedCardCanvas(i);
-    pdf.addImage(c.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 595.28, 892.9, undefined, 'FAST');
-  }
-
-  const guest = getGuestName();
-  const fileName = `${guest} - Burhanuddin & Durriyah Wedding Invitation (3-Page).pdf`;
-  pdf.save(fileName);
-  showToast(`Downloaded Complete 3-Page PDF!`);
+  downloadCardsPDF([0, 1, 2], "3-Page", "Downloaded Complete 3-Page PDF!");
 }
 
 // Download All PNGs as ZIP
@@ -924,19 +935,29 @@ function downloadAllZip() {
   });
 }
 
-// Download All 3 PNGs directly
-function downloadAllPNG() {
+// Shared PNG download helper for any subset of cards
+function downloadCardsPNG(cardIndices, toastMsg) {
   const guest = getGuestName();
-  for (let i = 0; i < 3; i++) {
+  cardIndices.forEach((cardIdx, step) => {
     setTimeout(() => {
-      const c = getRenderedCardCanvas(i);
+      const c = getRenderedCardCanvas(cardIdx);
       const link = document.createElement('a');
       link.href = c.toDataURL('image/png');
-      link.download = `${guest} - ${cardTitles[i]}.png`;
+      link.download = `${guest} - ${cardTitles[cardIdx]}.png`;
       link.click();
-    }, i * 400);
-  }
-  showToast(`Downloading 3 PNG cards for ${guest}...`);
+    }, step * 400);
+  });
+  showToast(toastMsg || `Downloading ${cardIndices.length} PNG cards for ${guest}...`);
+}
+
+// Download Cover + Functions PNGs
+function downloadCoverFunctionsPNG() {
+  downloadCardsPNG([0, 2], "Downloading Cover + Functions PNGs...");
+}
+
+// Download All 3 PNGs directly
+function downloadAllPNG() {
+  downloadCardsPNG([0, 1, 2]);
 }
 
 function clearAllFields() {
