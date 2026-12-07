@@ -600,8 +600,11 @@
 
       <div class="download-category">Images (PNG)</div>
       <div class="actions-grid">
-        <button class="btn btn-teal" onclick="downloadCurrentCardPNG()">
+        <button class="btn btn-teal" style="grid-column: 1 / -1;" onclick="downloadCurrentCardPNG()">
           Current Card PNG
+        </button>
+        <button class="btn btn-gold" onclick="downloadCoverMainPNG()">
+          Cover + Main PNGs
         </button>
         <button class="btn btn-gold" onclick="downloadCoverFunctionsPNG()">
           Cover + Functions PNGs
@@ -950,7 +953,9 @@ function downloadCardsPNG(cardIndices, toastMsg) {
   showToast(toastMsg || `Downloading ${cardIndices.length} PNG cards for ${guest}...`);
 }
 
-// Download Cover + Functions PNGs
+// Download Cover + Main Invite PNGs
+function downloadCoverMainPNG() { downloadCardsPNG([0, 1], "Downloading Cover + Main Invite PNGs..."); }
+
 function downloadCoverFunctionsPNG() {
   downloadCardsPNG([0, 2], "Downloading Cover + Functions PNGs...");
 }
